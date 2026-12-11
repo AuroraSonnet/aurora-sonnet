@@ -28,6 +28,7 @@ const PUBLIC_API_EXACT = new Set([
   'GET /api/me',
   'POST /api/logout',
   'POST /api/inquiry',
+  'POST /api/dj/inquiry',
   'POST /api/music-selection',
   'POST /api/stripe-webhook',
   'POST /api/invoices/sync-for-view',

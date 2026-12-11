@@ -31,6 +31,7 @@ import { PartnerAccountDetail, PartnerAccountsList } from './pages/PartnerAccoun
 import OutreachToday from './pages/OutreachToday'
 import OutreachScoreboard from './pages/OutreachScoreboard'
 import AreaTabs from './components/AreaTabs'
+import DjWorkspace from './pages/DjWorkspace'
 
 function RequireAuthLayout() {
   const { authenticated, loading } = useAuth()
@@ -83,6 +84,8 @@ export default function App() {
         <Route path="templates" element={<Navigate to="/contracts" replace />} />
         <Route path="bookkeeping" element={<Bookkeeping />} />
         <Route path="calendar" element={<Calendar />} />
+        <Route path="dj" element={<DjWorkspace />} />
+        <Route path="dj/events/:eventId" element={<DjWorkspace />} />
         <Route path="automations" element={<Automations />} />
         <Route path="settings" element={<Settings />} />
         <Route path="inquire" element={<Inquire />} />

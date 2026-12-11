@@ -15,6 +15,7 @@ const nav = [
   { to: '/contracts', label: 'Contracts', icon: '▣', match: ['/contracts', '/templates'] },
   { to: '/finances', label: 'Finances', icon: '◎', match: ['/finances', '/invoices', '/bookkeeping', '/monthly-targets'] },
   { to: '/calendar', label: 'Calendar', icon: '📅', match: ['/calendar'] },
+  { to: '/dj', label: 'Alo Wiza — DJ', icon: '♫', match: ['/dj'] },
   { to: '/settings', label: 'Settings', icon: '⚙', match: ['/settings', '/experiences', '/newsletter', '/automations', '/inquire', '/inquire-duo', '/inquire-combined', '/inquire-general', '/music-selection'] },
 ]
 

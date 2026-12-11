@@ -41,3 +41,16 @@ services:
         sync: false
       - key: SESSION_SECRET
         sync: false
+      # Alo Wiza — DJ dedicated email sender (never falls back to Aurora Sonnet SMTP)
+      - key: DJ_SMTP_HOST
+        sync: false
+      - key: DJ_SMTP_PORT
+        sync: false
+      - key: DJ_SMTP_USER
+        sync: false
+      - key: DJ_SMTP_PASS
+        sync: false
+      - key: DJ_SMTP_FROM
+        sync: false
+      - key: DJ_SMTP_FROM_NAME
+        value: Alo Wiza

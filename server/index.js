@@ -212,6 +212,8 @@ import {
   registerAuthRoutes,
   configurePasswordResetMail,
 } from './auth.js'
+import { registerDjRoutes } from './djRoutes.js'
+import { isDjOriginAllowed } from './djBrand.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 dotenv.config({ path: join(__dirname, '.env') })
@@ -445,6 +447,19 @@ const clientBulkEndpoints = ['/api/clients/delete-all', '/api/clients/restore-al
 const desktopSyncEndpoints = ['/api/proposals/sync-for-accept', '/api/proposals', '/api/short-links']
 app.use((req, res, next) => {
   const origin = req.headers.origin
+  if (req.path === '/api/dj/inquiry') {
+    if (origin) {
+      if (!isDjOriginAllowed(origin)) {
+        return res.status(403).json({ error: 'Origin not permitted.' })
+      }
+      res.setHeader('Access-Control-Allow-Origin', origin)
+      res.setHeader('Vary', 'Origin')
+    }
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept')
+    if (req.method === 'OPTIONS') return res.sendStatus(204)
+    return next()
+  }
   const isStateGet = req.method === 'GET' && req.path === '/api/state'
   const isReferralPartnerPublic =
     (req.method === 'POST' && (req.path === '/api/referral-partners/apply' || req.path === '/api/referral-partners/refer-couple')) ||
@@ -6891,6 +6906,9 @@ app.post('/api/short-links', express.json(), (req, res) => {
     res.status(500).json({ error: err.message || 'Failed to create short link' })
   }
 })
+
+// Alo Wiza — DJ (isolated brand tables, mailer, PDFs, and public inquiry endpoint)
+registerDjRoutes(app)
 
 // Serve built frontend in production (after all API routes). SPA fallback: non-API GET gets index.html.
 const distPath = join(__dirname, '..', 'dist')
